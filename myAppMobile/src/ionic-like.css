@@ -1,0 +1,88 @@
+/* ===== Token desain: warna tetap sama dengan versi sebelumnya ===== */
+:root {
+  --c-primary: #3880ff;
+  --c-secondary: #5260ff;
+  --c-bg: #f4f6fb;
+  --c-ink: #1d2940;
+  --c-muted: #758198;
+  --c-line: #e7ebf3;
+  --c-primary-soft: #eaf1ff;
+  --shadow-card: 0 2px 4px rgba(38, 59, 91, .04), 0 8px 24px rgba(56, 128, 255, .07);
+  --radius-card: 20px;
+  --tabbar-h: 64px;
+}
+
+html, body { margin: 0; background: var(--c-bg); color: var(--c-ink); -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+button { touch-action: manipulation; }
+:focus-visible { outline: 3px solid #a9b6fb; outline-offset: 2px; }
+
+/* ===== Kerangka halaman ===== */
+/* Layout utama setinggi layar; flex column menyusun header, konten, dan menu dari atas ke bawah. */
+.app-page { height: 100dvh; display: flex; flex-direction: column; background: var(--c-bg); overflow: hidden; position: relative; }
+
+/* Header tetap mendapat ruang sendiri; safe-area menghindari area notch perangkat. */
+.app-header { flex: 0 0 auto; background: #fff; border-bottom: 1px solid var(--c-line); padding-top: env(safe-area-inset-top); z-index: 10; }
+.app-toolbar { display: flex; align-items: center; min-height: 60px; padding: 0 14px 0 16px; }
+.app-title { flex: 1; display: flex; align-items: center; gap: 12px; margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.3px; color: var(--c-ink); }
+.app-title-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--c-primary-soft); color: var(--c-primary); font-size: 18px; }
+.app-quit { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 14px; background: #fff1f2; color: #d6455d; font-size: 19px; transition: transform .15s ease, background-color .15s ease; }
+.app-quit:active { transform: scale(.94); background: #ffe1e5; }
+
+/* Konten mengisi ruang tersisa; overflow-y auto memungkinkan isi digulir. */
+.app-content { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--c-bg); scroll-behavior: smooth; }
+
+/* Menu bawah: item aktif diberi bentuk pil di belakang ikon (tetap 3 menu). */
+.app-tabbar { flex: 0 0 auto; display: flex; background: #fff; border-top: 1px solid var(--c-line); padding-bottom: env(safe-area-inset-bottom); min-height: var(--tabbar-h); }
+.app-tab { flex: 1; border: 0; background: none; padding: 8px 0 7px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: #7b8499; font-size: 12px; font-weight: 500; }
+.app-tab-icon { display: grid; place-items: center; width: 58px; height: 30px; border-radius: 16px; font-size: 20px; transition: background-color .2s ease, color .2s ease; }
+.app-tab:active .app-tab-icon { background: #eef1f8; }
+/* Warna menu yang alamatnya cocok dengan halaman aktif. */
+.app-tab.active { color: var(--c-primary); font-weight: 700; }
+.app-tab.active .app-tab-icon { background: var(--c-primary-soft); }
+
+/* Tombol melayang diposisikan di kanan bawah, di atas menu navigasi. */
+.app-fab { position: absolute; right: 16px; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 16px); width: 56px; height: 56px; border: 0; border-radius: 18px; background: linear-gradient(135deg, var(--c-primary), var(--c-secondary)); color: #fff; font-size: 24px; box-shadow: 0 8px 20px rgba(56, 128, 255, .4); z-index: 20; transition: transform .15s ease; }
+.app-fab:active { transform: scale(.92); }
+
+/* ===== Komponen umum ===== */
+.card-soft { background: #fff; border: 1px solid var(--c-line); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.sec-title { display: flex; align-items: center; gap: 10px; margin: 26px 2px 10px; font-size: 15px; font-weight: 700; color: var(--c-ink); }
+.sec-title i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--c-primary-soft); color: var(--c-primary); font-size: 14px; }
+.sec-title small { margin-left: auto; font-weight: 500; font-size: 12px; color: var(--c-muted); }
+
+.app-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 20px); z-index: 3000; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 32px); padding: 12px 16px; border-radius: 14px; background: #1d2940; color: #fff; font-size: 13px; box-shadow: 0 12px 30px rgba(20, 30, 55, .3); animation: toast-in .25s ease; }
+.app-toast--success i { color: #5fd49b; }
+.app-toast--danger i { color: #ff8a96; }
+.app-toast--info i { color: #8fb4ff; }
+.app-toast.is-login { bottom: calc(28px + env(safe-area-inset-bottom)); }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+.app-offline { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; background: #fff4e0; color: #8a5a00; font-size: 12px; font-weight: 600; text-align: center; z-index: 11; }
+.app-offline + .app-header { padding-top: 0; }
+
+.app-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(23, 36, 60, .5); backdrop-filter: blur(4px); z-index: 2000; animation: fade-in .2s ease; }
+.app-dialog { width: 100%; max-width: 340px; padding: 26px 22px 22px; border-radius: 24px; background: #fff; text-align: center; box-shadow: 0 24px 80px rgba(22, 35, 61, .3); }
+.app-dialog-icon { display: inline-grid; place-items: center; width: 60px; height: 60px; border-radius: 20px; background: #fff1f2; color: #d6455d; font-size: 28px; margin-bottom: 12px; }
+.app-dialog h5 { font-weight: 700; margin-bottom: 4px; }
+.app-dialog p { color: var(--c-muted); font-size: 14px; margin-bottom: 20px; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Tombol Bootstrap dibuat lebih nyaman disentuh. */
+.btn { min-height: 44px; font-weight: 600; }
+.btn-sm { min-height: 36px; }
+.btn-primary { --bs-btn-bg: var(--c-primary); --bs-btn-border-color: var(--c-primary); --bs-btn-hover-bg: #2f6fe0; --bs-btn-hover-border-color: #2f6fe0; --bs-btn-active-bg: #2a63cb; --bs-btn-active-border-color: #2a63cb; }
+.form-control, .form-select { min-height: 46px; }
+.form-control:focus, .form-select:focus { border-color: #9db8f5; box-shadow: 0 0 0 4px rgba(56, 128, 255, .14); }
+
+/* ===== Animasi napas ===== */
+/* Animasi napas: lingkaran mengecil di awal/akhir dan membesar di tengah siklus. */
+@keyframes napas { 0%,100% { transform: scale(.7); } 50% { transform: scale(1.15); } }
+/* Animasi diulang tanpa henti; satu siklus berlangsung 8 detik. */
+.napas-bulat { width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e4eeff, #b9d1ff); box-shadow: 0 0 0 12px rgba(56, 128, 255, .1); animation: napas 8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .napas-bulat { animation-duration: 16s; }
+  .app-toast, .app-overlay { animation: none; }
+  .app-content { scroll-behavior: auto; }
+}

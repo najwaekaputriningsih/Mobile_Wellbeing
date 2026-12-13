@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Judul yang tampil di tab browser; dapat diganti menjadi nama aplikasi. -->
+    <title>Mobile Wellbeing</title>
+    
+    <base href="/" />
+    
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#3880ff" />
+    <meta
+      name="viewport"
+      content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-tap-highlight" content="no" />
+    
+    <link rel="manifest" href="/manifest.json" />
+    
+    <link rel="shortcut icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    
+    <!-- add to homescreen for ios -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mobile Wellbeing" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  </head>
+  <body>
+    <!-- React menampilkan seluruh aplikasi di elemen root ini. -->
+    <div id="root"></div>
+    <!-- Memanggil main.jsx sebagai titik masuk aplikasi. -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

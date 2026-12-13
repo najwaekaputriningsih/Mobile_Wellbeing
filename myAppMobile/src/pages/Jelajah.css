@@ -1,0 +1,40 @@
+.jel { padding: 16px 16px 40px; max-width: 640px; margin: 0 auto; }
+
+.fact-card { position: relative; overflow: hidden; border-radius: 24px; padding: 20px; color: #fff; background: linear-gradient(135deg, #5260ff, #3880ff); box-shadow: 0 14px 30px rgba(82, 96, 255, .28); }
+.fact-card::after { content: ''; position: absolute; width: 170px; height: 170px; right: -50px; bottom: -80px; border-radius: 50%; background: rgba(255, 255, 255, .1); }
+.fact-card p { position: relative; z-index: 1; margin: 0; font-size: 15px; line-height: 1.6; min-height: 72px; }
+.fact-head { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.fact-head span { font-weight: 700; }
+
+/* Filter kategori bisa digeser ke samping. */
+.filter-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none; }
+.filter-row::-webkit-scrollbar { display: none; }
+.filter-pill { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid #d5def5; background: #fff; color: #3d5db3; font-size: 13px; font-weight: 600; transition: background-color .15s ease, color .15s ease; }
+.filter-pill.is-on { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+
+.tip { display: flex; gap: 14px; padding: 14px; margin-bottom: 10px; }
+.tip-icon { flex: 0 0 46px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px; background: var(--c-primary-soft); color: var(--c-primary); font-size: 21px; }
+.tip--Keamanan .tip-icon { background: #fff1f2; color: #d6455d; }
+.tip--Desain .tip-icon { background: #f2edfc; color: #8a65bf; }
+.tip--Web .tip-icon { background: #e9f5f2; color: #2f8a73; }
+.tip h3 { margin: 0; font-size: 14px; font-weight: 700; }
+.tip p { margin: 4px 0 0; font-size: 13px; color: var(--c-muted); line-height: 1.55; }
+.tip-kat { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: #f0f3fa; color: #5d6b86; }
+
+/* Skill meter: ada ringkasan rata-rata, lalu batang per skill. */
+.skill-sum { display: flex; align-items: center; gap: 14px; padding: 16px; border-bottom: 1px solid #eff2f7; }
+.skill-ring { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c-primary) calc(var(--p) * 1%), #edf0f7 0); position: relative; }
+.skill-ring::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: #fff; }
+.skill-ring strong { position: relative; font-size: 15px; }
+.skill-row { padding: 12px 16px; }
+.skill-row + .skill-row { border-top: 1px solid #f3f5fa; }
+.skill-name { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.skill-name strong { font-size: 14px; }
+.skill-name small { color: var(--c-muted); font-size: 12px; }
+.skill-lvl { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 10px; margin-left: 6px; background: #eef1fb; color: #4b5bb0; }
+.skill-track { height: 9px; border-radius: 9px; background: #edf0f7; overflow: hidden; }
+.skill-track > div { height: 100%; border-radius: 9px; transition: width .6s ease; }
+.skill-track.is-empty { background: repeating-linear-gradient(135deg, #edf0f7 0 6px, #f6f8fd 6px 12px); }
+.skill-empty { padding: 26px 18px; text-align: center; }
+.skill-empty i { font-size: 30px; color: #a3adc0; }
+@media (prefers-reduced-motion: reduce) { .skill-track > div { transition: none; } }

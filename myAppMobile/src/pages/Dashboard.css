@@ -1,0 +1,57 @@
+.dash { padding: 16px 16px 112px; max-width: 640px; margin: 0 auto; }
+
+/* Kartu sambutan memakai gradien yang sama seperti sebelumnya. */
+.dash-hero { position: relative; overflow: hidden; border-radius: 24px; padding: 20px 20px 18px; color: #fff; background: linear-gradient(135deg, #3880ff, #5260ff); box-shadow: 0 14px 30px rgba(56, 128, 255, .3); }
+.dash-hero::after { content: ''; position: absolute; width: 200px; height: 200px; right: -60px; top: -80px; border-radius: 50%; background: rgba(255, 255, 255, .1); }
+.dash-hero-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dash-hero small { opacity: .8; }
+.dash-hero h4 { font-size: 22px; font-weight: 700; letter-spacing: -.4px; margin: 2px 0 0; }
+.dash-avatar { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 18px; overflow: hidden; display: grid; place-items: center; background: rgba(255, 255, 255, .22); border: 2px solid rgba(255, 255, 255, .5); font-weight: 700; font-size: 18px; }
+.dash-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.dash-stats { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 14px; }
+.dash-stat { background: rgba(255, 255, 255, .16); border-radius: 16px; padding: 10px 6px; text-align: center; }
+.dash-stat strong { display: block; font-size: 18px; line-height: 1.2; }
+.dash-stat span { font-size: 11px; opacity: .85; }
+.dash-quote { position: relative; z-index: 1; background: rgba(255, 255, 255, .18); border-radius: 18px; padding: 12px 14px; }
+.dash-quote p { margin: 0 0 2px; font-style: italic; font-size: 14px; }
+.dash-quote small { font-size: 12px; }
+
+/* Pilihan mood: lima tombol sama lebar, yang dipilih diberi cincin warna utama. */
+.mood-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.mood-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 2px 8px; border: 2px solid transparent; border-radius: 16px; background: #f6f8fd; transition: transform .15s ease, border-color .15s ease, background-color .15s ease; }
+.mood-btn span { font-size: 28px; line-height: 1.2; }
+.mood-btn small { font-size: 11px; color: var(--c-muted); }
+.mood-btn:active { transform: scale(.94); }
+.mood-btn.is-on { background: var(--c-primary-soft); border-color: var(--c-primary); }
+.mood-btn.is-on small { color: var(--c-primary); font-weight: 700; }
+.mood-reply { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--c-primary-soft); color: #25509e; font-size: 13px; }
+
+/* Gelas air bisa diketuk langsung. */
+.cup-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin: 10px 0; }
+.cup-btn { border: 0; background: none; padding: 4px 0; font-size: 24px; color: #cfd6e4; transition: transform .12s ease, color .15s ease; }
+.cup-btn.is-on { color: var(--c-primary); }
+.cup-btn:active { transform: scale(.85); }
+.meter { height: 8px; border-radius: 8px; background: #edf0f7; overflow: hidden; }
+.meter > div { height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--c-primary), var(--c-secondary)); transition: width .35s ease; }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.chip--ok { background: #e6f7ef; color: #1f7a52; }
+.chip--warn { background: #fff4e0; color: #8a5a00; }
+
+/* Grafik 7 hari: tinggi batang mengikuti jumlah gelas, emoji di bawahnya menunjukkan mood. */
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; }
+.week-col { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: var(--c-muted); }
+.week-bar { width: 100%; max-width: 30px; height: 84px; border-radius: 10px; background: #edf0f7; display: flex; align-items: flex-end; overflow: hidden; }
+.week-bar > div { width: 100%; border-radius: 10px; background: linear-gradient(180deg, var(--c-secondary), var(--c-primary)); transition: height .35s ease; }
+.week-col.is-today strong { color: var(--c-primary); }
+.week-emoji { font-size: 16px; height: 20px; line-height: 20px; }
+
+.log-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #eff2f7; }
+.log-item:last-child { border-bottom: 0; }
+.log-emoji { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #f6f8fd; font-size: 24px; }
+.log-del { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 12px; background: #fff1f2; color: #d6455d; }
+.log-del:active { background: #ffe1e5; }
+
+.skeleton { border-radius: 12px; background: linear-gradient(90deg, #edf0f7 25%, #f6f8fd 50%, #edf0f7 75%); background-size: 200% 100%; animation: shimmer 1.3s infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
