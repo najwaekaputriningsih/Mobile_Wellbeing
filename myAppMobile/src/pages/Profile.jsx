@@ -107,6 +107,20 @@ const Section = ({ title, icon, sectionKey, jumlah, disabled, tambah, children }
   </section>
 );
 
+// Skill tetap satu grid, tetapi dikelompokkan: Hard Skill (level tertinggi dulu) lalu Soft Skill,
+// masing-masing diawali baris pemisah. `index` asli disimpan agar edit/hapus tetap tepat sasaran.
+const urutanTampil = (key, daftar) => {
+  const semua = daftar.map((item, index) => ({ item, index }));
+  if (key !== 'skills') return semua;
+  const hard = semua.filter(({ item }) => item.jenis !== 'Soft Skill')
+    .sort((a, b) => (b.item.level ?? -1) - (a.item.level ?? -1));
+  const soft = semua.filter(({ item }) => item.jenis === 'Soft Skill');
+  return [
+    ...(hard.length ? [{ pemisah: 'Hard Skill', index: hard.length }, ...hard] : []),
+    ...(soft.length ? [{ pemisah: 'Soft Skill', index: soft.length }, ...soft] : []),
+  ];
+};
+
 // Tiap jenis informasi memiliki susunan visual sendiri agar label, nilai, dan periode mudah dipindai.
 const ProfileItem = ({ sectionKey, item }) => {
   if (sectionKey === 'identitas' || sectionKey === 'kontak') return (
@@ -115,16 +129,24 @@ const ProfileItem = ({ sectionKey, item }) => {
       <span className="profile-field-value">{item.value}</span>
     </div>
   );
-  if (sectionKey === 'skills') return (
-    <div className="profile-item-details">
-      <span className="profile-field-value">{item.nama}</span>
-      <span className={`profile-skill-type ${item.jenis === 'Soft Skill' ? 'is-soft' : ''}`}>
-        {item.jenis}{item.jenis === 'Hard Skill' && typeof item.level === 'number' ? ` · ${item.level}%` : ''}
-      </span>
-      {/* Level Hard Skill tampil juga sebagai batang kecil dan dipakai Skill Meter di Jelajah. */}
-      {item.jenis === 'Hard Skill' && typeof item.level === 'number' && <span className="profile-level"><i style={{ width: `${item.level}%` }} /></span>}
-    </div>
-  );
+  if (sectionKey === 'skills') {
+    const adaLevel = item.jenis === 'Hard Skill' && typeof item.level === 'number';
+    return (
+      <div className="profile-item-details profile-skill">
+        <span className="profile-field-value profile-skill-name">{item.nama}</span>
+        <span className={`profile-skill-type ${item.jenis === 'Soft Skill' ? 'is-soft' : ''}`}>
+          <i className={`bi ${item.jenis === 'Soft Skill' ? 'bi-people' : 'bi-code-slash'}`} aria-hidden="true" />{item.jenis}
+        </span>
+        {/* Level Hard Skill tampil sebagai batang + persen dan dipakai Skill Meter di Jelajah. */}
+        {adaLevel && (
+          <span className="profile-skill-meter">
+            <span className="profile-level" role="progressbar" aria-valuenow={item.level} aria-valuemin={0} aria-valuemax={100} aria-label={`Level ${item.nama}`}><i style={{ width: `${item.level}%` }} /></span>
+            <span className="profile-skill-percent">{item.level}%</span>
+          </span>
+        )}
+      </div>
+    );
+  }
   // Pendidikan, pengalaman, dan prestasi menampilkan periode sebagai label kecil di atas judul.
   return (
     <div className="profile-item-details">
@@ -467,7 +489,11 @@ const Profile = () => {
               <Section key={key} {...config} sectionKey={key} jumlah={daftar.length} disabled={terkunci} tambah={() => buka(key)}>
                 {daftar.length === 0 ? <div className="profile-empty"><span><i className={`bi ${config.icon}`} aria-hidden="true" /></span><strong>Belum ada {key === 'skills' ? 'keahlian' : 'data'}</strong><p>Tambahkan informasi pertamamu di bagian ini.</p></div> : (
                   <ul className="profile-list">
-                    {daftar.map((item, index) => (
+                    {urutanTampil(key, daftar).map(({ item, index, pemisah }) => pemisah ? (
+                      <li className="profile-skill-divider" key={pemisah} role="presentation">
+                        <span>{pemisah}</span><small>{index}</small>
+                      </li>
+                    ) : (
                       <li className="profile-row" key={item.id ?? index}>
                         {/* Komponen penyaji memisahkan tampilan informasi dari tombol pengelolaan data. */}
                         <ProfileItem sectionKey={key} item={item} />

@@ -342,37 +342,114 @@
 }
 .profile-skill-type {
   display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 9px;
   font-weight: 600;
   color: #6373b8;
   background: #eff2fc;
   padding: 3px 8px;
-  border-radius: 5px;
+  border-radius: 999px;
 }
 .profile-skill-type.is-soft {
   color: #3e8a76;
   background: #eaf6f0;
 }
+/* Skill tampil sebagai kartu kecil dua kolom: nama di atas, jenis, lalu meter level. */
 .profile-section--skills .profile-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding: 8px;
-  gap: 0;
+  padding: 12px;
+  gap: 10px;
 }
 .profile-section--skills .profile-row {
+  position: relative;
+  display: block;
   padding: 12px;
-  align-items: flex-start;
-  flex-wrap: wrap;
+  border: 1px solid #eceff6;
+  border-radius: 12px;
+  background: #fbfcfe;
+}
+.profile-section--skills .profile-row:last-child {
+  border-bottom: 1px solid #eceff6;
+}
+.profile-skill {
+  gap: 6px;
+  height: 100%;
+}
+.profile-skill-name {
+  /* Ruang kanan untuk tombol edit/hapus agar nama tidak tertimpa. */
+  padding-right: 60px;
+  line-height: 1.4;
+}
+.profile-skill-meter {
+  display: flex;
+  align-items: center;
   gap: 8px;
-  border-bottom: none;
+  width: 100%;
+  margin-top: auto;
+}
+.profile-skill-meter .profile-level {
+  flex: 1;
+  max-width: none;
+}
+.profile-skill-percent {
+  font-size: 10px;
+  font-weight: 700;
+  color: #5261d8;
+  min-width: 30px;
+  text-align: right;
 }
 .profile-section--skills .profile-item-actions {
-  margin-top: 2px;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  gap: 2px;
 }
 .profile-section--skills .profile-action {
   width: 28px;
   height: 28px;
   font-size: 11px;
+  background: transparent;
+}
+/* Pemisah Hard/Soft membentang penuh di dalam grid yang sama. */
+.profile-skill-divider {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7c879b;
+  margin-top: 4px;
+}
+.profile-skill-divider:first-child {
+  margin-top: 0;
+}
+.profile-skill-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e8ecf4;
+}
+.profile-skill-divider small {
+  order: 1;
+  font-size: 9px;
+  font-weight: 600;
+  color: #9aa3b5;
+  background: #f1f3f8;
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+.profile-skill-divider::after {
+  order: 2;
+}
+@media (max-width: 340px) {
+  .profile-section--skills .profile-list {
+    grid-template-columns: 1fr;
+  }
 }
 .profile-empty {
   display: flex;
@@ -593,6 +670,9 @@
   .profile-section--skills .profile-action {
     width: 36px;
     height: 36px;
+  }
+  .profile-skill-name {
+    padding-right: 76px;
   }
   .profile-footer-note {
     font-size: 9px;
